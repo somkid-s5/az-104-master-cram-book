@@ -23,13 +23,19 @@ function loadTheme(){
   document.documentElement.dataset.theme=t||'dark';
 }
 function injectCss(){
-  if(document.querySelector('link[data-content-v2]'))return;
-  const l=document.createElement('link');l.rel='stylesheet';l.href='assets/content-v2.css';l.dataset.contentV2='1';document.head.appendChild(l);
+  if(!document.querySelector('link[data-content-v2]')){
+    const l=document.createElement('link');l.rel='stylesheet';l.href='assets/content-v2.css';l.dataset.contentV2='1';document.head.appendChild(l);
+  }
+  if(!document.querySelector('link[data-diagrams-css]')){
+    const l2=document.createElement('link');l2.rel='stylesheet';l2.href='assets/diagrams.css';l2.dataset.diagramsCss='1';document.head.appendChild(l2);
+  }
 }
 function nav(active){
   const ds=DATA.domains.map(d=>`<a class="g-link ${active===d.slug?'active':''}" href="${d.slug}.html"><span class="ico">${({identity:'👤',storage:'🗄️',compute:'🖥️',networking:'🌐',monitoring:'📈'})[d.slug]}</span><span>${esc(d.displayTitle)}</span><span class="nav-badge">${esc(d.weight)}</span></a>`).join('');
   return `<header class="topbar"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><a class="brand" href="index.html"><span class="brand-badge">AZ</span><span>AZ-104 Pass-First</span></a><div class="top-actions"><button class="icon-btn search-open" id="searchBtn">⌕ Search</button><button class="icon-btn" id="themeBtn">◐</button></div></header>
   <aside class="global-nav"><div class="nav-section">Dashboard</div><a class="g-link ${active==='home'?'active':''}" href="index.html"><span class="ico">⌂</span>Home</a>
+  <div class="nav-section">Foundation</div>
+  <a class="g-link ${active==='jargon'?'active':''}" href="jargon.html"><span class="ico">📖</span>Jargon Buster<span class="nav-badge">0 to 100</span></a>
   <div class="nav-section">Learn</div>${ds}
   <div class="nav-section">Visualize</div><a class="g-link ${active==='labs'?'active':''}" href="labs.html"><span class="ico">🧭</span>Visual Labs<span class="nav-badge">10</span></a>
   <div class="nav-section">Exam Mode</div>
@@ -81,5 +87,5 @@ function home(){
   shell('home',`<section class="hero drive-hero"><div class="eyebrow">GOOGLE DRIVE SOURCE OF TRUTH • PASS-FIRST 2026</div><h1>AZ-104 Complete Study System</h1><p class="lead">รอบนี้เนื้อหา Domain ถูกสร้างจาก <b>${esc(DATA.meta.title)}</b> จริง ไม่ใช่ payload เก่า พร้อม Question Bank ใหม่แบบ scenario.</p><div class="source-badges"><span>📄 ${DATA.meta.chars.toLocaleString()} chars source</span><span>☑ ${DATA.meta.objectives} official objectives</span><span>🧪 ${QUESTIONS.length} original questions</span><span>🧠 ${FLASH.length} flashcards</span></div><div class="hero-actions"><a class="btn primary" href="${last?.url||'identity.html'}">${last?'เรียนต่อ':'เริ่มเรียน'} →</a><a class="btn" href="quiz.html">🧪 Question Bank</a><a class="btn" href="labs.html">🧭 Visual Labs</a></div></section>
   <div class="grid dash-grid"><div class="card"><div class="eyebrow">Overall objective progress</div><h2 style="margin:3px 0">${o.pct}%</h2><div class="progress"><i style="width:${o.pct}%"></i></div><div class="stat-row"><span>${o.done}/${o.total} objectives</span><span>เหลือ ${days()} วันถึงสอบ</span></div></div>${cont}</div>
   <h2>เรียนจาก Complete Cheat Sheet</h2><div class="grid domains">${cards}</div>
-  <h2>Practice & Visualize</h2><div class="grid quick-grid"><a class="card quick-card" href="labs.html"><h3>🧭 10 Visual Labs</h3><p>เห็นภาพ scope, storage, compute, network, monitor และ recovery</p></a><a class="card quick-card" href="quiz.html"><h3>🧪 ${QUESTIONS.length} Questions</h3><p>เลือก Domain หรือทำ Mock 20/50/100 ข้อ พร้อมเฉลยและ breakdown</p></a><a class="card quick-card" href="flashcards.html"><h3>🧠 ${FLASH.length} Flashcards</h3><p>Active recall จาก high-yield keywords และ comparisons ใน Google Doc</p></a><a class="card quick-card" href="cram.html"><h3>⚡ Cram Sheet</h3><p>Cross-topic comparisons + last-minute exam keywords จากเอกสารเต็ม</p></a></div>`);
+  <h2>Practice & Visualize</h2><div class="grid quick-grid"><a class="card quick-card" href="jargon.html"><h3>📖 Jargon Buster</h3><p>พจนานุกรมแปลศัพท์ยากให้เข้าใจง่าย สำหรับคนเริ่มจาก 0</p></a><a class="card quick-card" href="labs.html"><h3>🧭 10 Visual Labs</h3><p>เห็นภาพ scope, storage, compute, network, monitor และ recovery</p></a><a class="card quick-card" href="quiz.html"><h3>🧪 ${QUESTIONS.length} Questions</h3><p>เลือก Domain หรือทำ Mock 20/50/100 ข้อ พร้อมเฉลยและ breakdown</p></a><a class="card quick-card" href="flashcards.html"><h3>🧠 ${FLASH.length} Flashcards</h3><p>Active recall จาก high-yield keywords และ comparisons ใน Google Doc</p></a><a class="card quick-card" href="cram.html"><h3>⚡ Cram Sheet</h3><p>Cross-topic comparisons + last-minute exam keywords จากเอกสารเต็ม</p></a></div>`);
 }

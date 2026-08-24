@@ -27,7 +27,17 @@ async function assertLocalLinks(page,label){
     const target=new URL(href,page.url());
     if(target.origin!==new URL(page.url()).origin) continue;
     target.hash='';
-    const response=await page.request.get(target.toString(),{failOnStatusCode:false});
+    let response, err;
+    for(let r=0; r<3; r++){
+      try{
+        response=await page.request.get(target.toString(),{failOnStatusCode:false});
+        if(response) break;
+      }catch(e){
+        err=e;
+        await new Promise(res=>setTimeout(res,60));
+      }
+    }
+    if(!response&&err) throw err;
     expect(response.status(),`${label}: broken local link ${href}`).toBeLessThan(400);
   }
 }
@@ -37,6 +47,9 @@ async function assertPageShell(page,file){
   if(file==='unified/index.html'){await expect(page.locator('#app')).toBeVisible();return}
   if(file==='unified/start-here.html'){await expect(page.locator('.wrap')).toBeVisible();return}
   await expect(page.locator('.app')).toBeVisible();
+  if(file==='cram.html'){await expect(page.locator('.cram-layout')).toBeVisible();return}
+  if(file==='quiz.html'){await expect(page.locator('.quiz-hero')).toBeVisible();return}
+  if(file==='jargon.html'){await expect(page.locator('#jargonGrid')).toBeVisible();return}
 }
 async function assertDriveBackedContent(page,file){
   const expected={
@@ -46,7 +59,8 @@ async function assertDriveBackedContent(page,file){
     'compute.html':'ENCRYPTION AT HOST',
     'networking.html':'AZURE BASTION',
     'monitoring.html':'NETWORK WATCHER',
-    'quiz.html':'155 QUESTIONS'
+    'quiz.html':'155 QUESTIONS',
+    'jargon.html':'Jargon Buster'
   }[file];
   if(expected) await expect(page.locator('body')).toContainText(expected,{ignoreCase:true});
   if(file==='identity.html') await expect(page.locator('.objective-block')).toHaveCount(3);

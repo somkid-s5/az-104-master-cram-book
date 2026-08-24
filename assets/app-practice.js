@@ -40,7 +40,14 @@ async function boot(){
   try{
     [DATA,QUESTIONS,FLASH]=await Promise.all([loadPacked(CONTENT_URLS),loadPacked(QUESTION_URLS),loadPacked(FLASH_URLS)]);
     const page=document.body.dataset.page||'home';
-    if(page==='home')home();else if(['identity','storage','compute','networking','monitoring'].includes(page))domain(page);else if(page==='cram')cram();else if(page==='flashcards')flashcards();else if(page==='quiz')quiz();else if(page==='blueprint')blueprint();else home();
+    if(page==='home')home();
+    else if(['identity','storage','compute','networking','monitoring'].includes(page))domain(page);
+    else if(page==='jargon')jargon();
+    else if(page==='cram')cram();
+    else if(page==='flashcards')flashcards();
+    else if(page==='quiz')quiz();
+    else if(page==='blueprint')blueprint();
+    else home();
   }catch(e){
     console.error(e);document.body.innerHTML=`<main class="app"><div class="page"><div class="card"><h2>Content load failed</h2><p>${esc(e.message)}</p></div></div></main>`;
   }
