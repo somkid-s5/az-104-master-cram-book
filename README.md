@@ -1,4 +1,19 @@
-# AZ-104 2026 Master Cram Book
+<div align="center">
+
+# AZ-104 Master Cram Book
+
+**Interactive Azure Administrator study system**
+
+[![AZ-104 project preview](https://raw.githubusercontent.com/somkid-s5/portfolio-site/07f798eae932ed1cb2163a86c2191651b59287e2/public/work/az-104.png)](https://somkid-s5.github.io/az-104-master-cram-book/)
+
+[Open study site](https://somkid-s5.github.io/az-104-master-cram-book/)
+
+![Azure](https://img.shields.io/badge/Azure-AZ--104-0078d4)
+![Playwright](https://img.shields.io/badge/Playwright-Regression_tests-2ead33)
+
+</div>
+
+## Overview
 
 Interactive, pass-first study system for **Microsoft AZ-104: Microsoft Azure Administrator**.
 
@@ -21,15 +36,38 @@ Current merged source snapshot:
 
 The paid Udemy practice-test files in Drive are **not copied into the site**; the question bank is original practice content.
 
-## Study modes
+## Features and study modes
 
 - Full Google-Drive-backed Learn pages
-- 10 Visual Labs
+- 10 Visual Labs, including in-page interactive lab modals
+- Jargon Buster and visual diagrams across learning domains
 - Cram Sheet with cross-topic comparisons and last-minute triggers
 - 103 Flashcards
 - 155-question scenario bank with domain filters and 20/50/100/all modes
 - Blueprint checklist
 - Local browser progress and dark/light theme
+
+## Product preview
+
+The cover is the existing portfolio project image; open the study modes to see the current interactive experience.
+
+| Study view | Link |
+| --- | --- |
+| Visual labs | [Labs](https://somkid-s5.github.io/az-104-master-cram-book/labs.html) |
+| Flashcards | [Flashcards](https://somkid-s5.github.io/az-104-master-cram-book/flashcards.html) |
+| Practice questions | [Question bank](https://somkid-s5.github.io/az-104-master-cram-book/quiz.html) |
+| Terminology | [Jargon Buster](https://somkid-s5.github.io/az-104-master-cram-book/jargon.html) |
+
+## Tech stack
+
+HTML, CSS, JavaScript, GitHub Pages and Playwright.
+
+## Local development
+
+```bash
+npm ci
+python -m http.server 8080
+```
 
 ## Quality gate
 
