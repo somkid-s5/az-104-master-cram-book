@@ -4,7 +4,7 @@
 
 **Interactive Azure Administrator study system**
 
-[![AZ-104 project preview](https://raw.githubusercontent.com/somkid-s5/portfolio-site/07f798eae932ed1cb2163a86c2191651b59287e2/public/work/az-104.png)](https://somkid-s5.github.io/az-104-master-cram-book/)
+[![AZ-104 product cover](assets/readme/cover.svg)](https://somkid-s5.github.io/az-104-master-cram-book/)
 
 [Open study site](https://somkid-s5.github.io/az-104-master-cram-book/)
 
@@ -49,7 +49,9 @@ The paid Udemy practice-test files in Drive are **not copied into the site**; th
 
 ## Product preview
 
-The cover is the existing portfolio project image; open the study modes to see the current interactive experience.
+The cover incorporates the existing study-site screenshot. Open the live study modes for the current interactive experience.
+
+![Study dashboard screenshot](https://raw.githubusercontent.com/somkid-s5/portfolio-site/07f798eae932ed1cb2163a86c2191651b59287e2/public/work/az-104.png)
 
 | Study view | Link |
 | --- | --- |
