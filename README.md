@@ -17,17 +17,13 @@
 
 Interactive, pass-first study system for **Microsoft AZ-104: Microsoft Azure Administrator**.
 
-## Live site
-
-https://somkid-s5.github.io/az-104-master-cram-book/
-
 ## Source of truth
 
 The main Learn/Cram/Flashcard/Question Bank experience is generated from the user's Google Drive document:
 
 **AZ-104 2026 Complete Exam Cheat Sheet (Pass-First)**
 
-Current merged source snapshot:
+Documented merged source snapshot (not a claim that Microsoft's current exam outline has been independently revalidated):
 - ~49,000 characters of exam-focused notes
 - 15 official objectives across 5 domains
 - 81 objective-completeness checklist items
@@ -70,6 +66,14 @@ HTML, CSS, JavaScript, GitHub Pages and Playwright.
 npm ci
 python -m http.server 8080
 ```
+
+## Verification
+
+```bash
+npm run test:ui
+```
+
+The Playwright configuration starts a local static server on port 4173 and retains traces on failure. On non-Windows development environments, install the required Playwright browser before running the tests.
 
 ## Quality gate
 
