@@ -45,9 +45,8 @@ The paid Udemy practice-test files in Drive are **not copied into the site**; th
 
 ## Product preview
 
-The cover incorporates the existing study-site screenshot. Open the live study modes for the current interactive experience.
+The cover incorporates a current public study-site capture; the learning interface retains its Thai language. Open the live study modes for the current interactive experience.
 
-![Study dashboard screenshot](https://raw.githubusercontent.com/somkid-s5/portfolio-site/07f798eae932ed1cb2163a86c2191651b59287e2/public/work/az-104.png)
 
 | Study view | Link |
 | --- | --- |
