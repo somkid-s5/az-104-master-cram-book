@@ -56,6 +56,30 @@ The cover incorporates the existing study-site screenshot. Open the live study m
 | Practice questions | [Question bank](https://somkid-s5.github.io/az-104-master-cram-book/quiz.html) |
 | Terminology | [Jargon Buster](https://somkid-s5.github.io/az-104-master-cram-book/jargon.html) |
 
+
+<!-- readme-gallery:start -->
+## Live website screenshots
+
+Captured from the public website by the repository screenshot workflow.
+
+### Study dashboard
+
+![Study dashboard](assets/readme/screenshots/home.png)
+
+### Visual labs
+
+![Visual labs](assets/readme/screenshots/labs.png)
+
+### Flashcards
+
+![Flashcards](assets/readme/screenshots/flashcards.png)
+
+### Question bank
+
+![Question bank](assets/readme/screenshots/quiz.png)
+
+<!-- readme-gallery:end -->
+
 ## Tech stack
 
 HTML, CSS, JavaScript, GitHub Pages and Playwright.
